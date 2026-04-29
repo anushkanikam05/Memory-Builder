@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthetic Memory Builder | Neural Interface</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:italic,wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-radial"></div>
+    <div class="particles" id="particles"></div>
+
+    <main class="app-container">
+        <header class="header">
+            <h1 class="glitch-text">Synthetic Memory</h1>
+            <p class="subtitle">Enter the fragments of a life you never lived.</p>
+        </header>
+
+        <section class="card glass" id="inputContainer">
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>Location</label>
+                    <input type="text" id="loc" placeholder="e.g. A rainy Kyoto balcony">
+                </div>
+                <div class="input-group">
+                    <label>People</label>
+                    <input type="text" id="ppl" placeholder="e.g. Someone I once loved">
+                </div>
+                <div class="input-group">
+                    <label>Emotion</label>
+                    <input type="text" id="emo" placeholder="e.g. Quiet melancholia">
+                </div>
+                <div class="input-group">
+                    <label>Time of Day</label>
+                    <input type="text" id="time" placeholder="e.g. The golden hour">
+                </div>
+                <div class="input-group full-width">
+                    <label>Sensory Detail</label>
+                    <input type="text" id="det" placeholder="e.g. The scent of ozone and lavender">
+                </div>
+            </div>
+
+            <button id="generateBtn" class="btn-main">
+                <span id="btnText">Manifest Memory</span>
+                <div id="btnLoader" class="loader hidden"></div>
+            </button>
+        </section>
+
+        <section class="card glass hidden" id="outputContainer">
+            <div class="output-header">
+                <h2 id="outTitle" class="memory-title"></h2>
+            </div>
+            
+            <div class="content-section">
+                <span class="tag">🎬 MEMORY</span>
+                <p id="outNarration" class="narration-text"></p>
+            </div>
+
+            <div class="meta-grid">
+                <div class="content-section">
+                    <span class="tag">🎧 SOUND</span>
+                    <p id="outSound" class="meta-text"></p>
+                </div>
+                <div class="content-section">
+                    <span class="tag">🎨 VISUAL</span>
+                    <p id="outVisual" class="meta-text"></p>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="regenerateBtn" class="btn-secondary">Regenerate</button>
+                <button id="resetBtn" class="btn-secondary">New Fragments</button>
+            </div>
+        </section>
+
+        <div class="audio-control">
+            <button id="muteToggle" class="mute-btn">🔇 Audio Off</button>
+            <audio id="bgMusic" loop>
+                <source src="assets/bgmusic.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
